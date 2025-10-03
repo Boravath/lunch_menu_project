@@ -1,0 +1,94 @@
+<div class="container">
+  <div class="main">
+    <div class="category">
+      <mat-grid-list cols="4" rowHeight="70px" gutterSize="10px">
+        <mat-grid-tile *ngFor="let category of categories">
+          <mat-card class="cat-card">
+            <img [src]="category.icon" [alt]="category.title">
+            <div class="card-text">
+              <h3 class="card-title">{{ category.title }}</h3>
+              <p class="card-subtitle">{{ stock }}</p>
+            </div>
+          </mat-card>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+
+    <div class="menu">
+      <h1>Lunch Menu</h1>
+      <mat-grid-list cols="3" rowHeight="150px" gutterSize="10px">
+        <mat-grid-tile *ngFor="let item of menuItems">
+          <mat-card class="menu-card">
+            <div class="card-content">
+              <img [src]="item.image" [alt]="item.title">
+              <div class="card-details">
+                <h3 class="card-title">{{ item.title }}</h3>
+                <p class="card-subtitle">{{ description }}</p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="price">${{ item.price.toFixed(1) }}</span>
+              <div class="quantity">
+                <button mat-icon-button (click)="decrementQuantity(item)" [disabled]="item.quantity === 0">
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <span>{{ item.quantity }}</span>
+                <button mat-icon-button (click)="incrementQuantity(item)" id="plus-button">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+            </div>
+          </mat-card>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+  </div>
+
+  <div class="invoice">
+    <mat-card class="invoice-card">
+      <div class="invoice-header">Invoice</div>
+      <div class="item-list-section">
+        <div class="item-row" *ngFor="let item of invoiceItems">
+          <img [src]="item.image" [alt]="item.title" class="item-image">
+          <div class="item-details">
+            <span class="item-name">{{ item.title }}</span> 
+            <span class="item-quantity">{{ item.quantity }}x</span> 
+            <div class="item-modifiers">Don't Add Vegetables</div>
+          </div>
+          <span class="item-price">${{ (item.price * item.quantity).toFixed(2) }}</span>
+        </div>
+      </div>
+      <div class="payment-summary-card">
+        <div class="summary-title">Payment Summary</div>
+        <div class="summary-row">
+          <span>Sub Total</span>
+          <span class="summary-value">${{ subTotal.toFixed(2) }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (10%)</span>
+          <span class="summary-value">${{ tax.toFixed(2) }}</span>
+        </div>
+        <hr class="row-divider">
+        <div class="summary-row total-row">
+          <span class="total-label">Total Payment</span>
+          <span class="total-value">${{ totalPayment.toFixed(2) }}</span>
+        </div>
+      </div>
+      <div class="payment-methods-section">
+        <div class="payment-option" [class.active]="selectedPaymentMethod === 'Credit Card'" (click)="selectPaymentMethod('Credit Card')">
+          <mat-icon class="option-icon">credit_card</mat-icon>
+          <span class="option-label">Credit Card</span>
+        </div>
+        <div class="payment-option" [class.active]="selectedPaymentMethod === 'Paylater'" (click)="selectPaymentMethod('Paylater')">
+          <mat-icon class="option-icon">description</mat-icon>
+          <span class="option-label">Paylater</span>
+        </div>
+        <div class="payment-option" [class.active]="selectedPaymentMethod === 'Cash Payout'" (click)="selectPaymentMethod('Cash Payout')">
+          <mat-icon class="option-icon">attach_money</mat-icon>
+          <span class="option-label">Cash Payout</span>
+        </div>
+      </div>
+      <button mat-flat-button color="primary" class="place-order-button">Place An Order</button>
+    </mat-card>
+  </div>
+</div>
